@@ -81,17 +81,9 @@ jobs:
           ref: ${{ github.event.inputs.commit_id || github.ref }}
           submodules: recursive
 
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.13"
-
       - name: Install Dependencies
         run: |
-          brew install ldid dpkg make wget unzip jq ninja gnu-sed autoconf automake libtool pkgconf pngquant
-
-      - name: Install Python Dependencies
-        run: python -m pip install --upgrade pipx meson
+          brew install ldid dpkg make wget unzip jq pipx meson ninja gnu-sed autoconf automake libtool pkgconf pngquant
 
       - name: Set PATH
         run: echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
@@ -152,7 +144,7 @@ jobs:
 
       - name: Install cyan and tbd
         run: |
-          python -m pipx install https://github.com/asdfzxcvbn/pyzule-rw/archive/main.zip
+          pipx install https://github.com/asdfzxcvbn/pyzule-rw/archive/main.zip
           wget --quiet "https://github.com/inoahdev/tbd/releases/download/2.2/tbd-mac" -O /usr/local/bin/tbd
           chmod +x /usr/local/bin/tbd
 
