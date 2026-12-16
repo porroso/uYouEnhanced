@@ -81,9 +81,17 @@ jobs:
           ref: ${{ github.event.inputs.commit_id || github.ref }}
           submodules: recursive
 
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
       - name: Install Dependencies
         run: |
-          brew install ldid dpkg make wget unzip jq pipx meson ninja gnu-sed autoconf automake libtool pkgconf pngquant
+          brew install ldid dpkg make wget unzip jq meson ninja gnu-sed autoconf automake libtool pkgconf pngquant
+
+      - name: Install pipx
+        run: python -m pip install --upgrade pipx
 
       - name: Set PATH
         run: echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
