@@ -83,7 +83,24 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          brew install ldid dpkg make wget unzip jq pipx meson ninja gnu-sed autoconf automake libtool pkgconf pngquant
+          brew install ldid dpkg make wget unzip jq ninja gnu-sed autoconf automake libtool pkgconf pngquant
+
+      - name: Install Homebrew Python 3.15
+        run: |
+          PYTHON=/usr/local/opt/python@3.15/bin/python3.15
+          if ! brew install python@3.15; then
+            brew list --versions python@3.15
+            "$PYTHON" --version
+          fi
+
+      - name: Install Python Dependencies
+        run: |
+          PYTHON=/usr/local/opt/python@3.15/bin/python3.15
+          "$PYTHON" -m ensurepip --upgrade --default-pip
+          "$PYTHON" -m pip --version
+          "$PYTHON" -m venv "$RUNNER_TEMP/python-tools"
+          "$RUNNER_TEMP/python-tools/bin/python" -m pip install --upgrade pip pipx meson
+          echo "$RUNNER_TEMP/python-tools/bin" >> "$GITHUB_PATH"
 
       - name: Set PATH
         run: echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
@@ -144,7 +161,7 @@ jobs:
 
       - name: Install cyan and tbd
         run: |
-          pipx install https://github.com/asdfzxcvbn/pyzule-rw/archive/main.zip
+          "$RUNNER_TEMP/python-tools/bin/python" -m pipx install --python /usr/local/opt/python@3.15/bin/python3.15 https://github.com/asdfzxcvbn/pyzule-rw/archive/main.zip
           wget --quiet "https://github.com/inoahdev/tbd/releases/download/2.2/tbd-mac" -O /usr/local/bin/tbd
           chmod +x /usr/local/bin/tbd
 
