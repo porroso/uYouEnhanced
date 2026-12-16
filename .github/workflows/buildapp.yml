@@ -96,9 +96,8 @@ jobs:
       - name: Install Python Dependencies
         run: |
           PYTHON=/usr/local/opt/python@3.15/bin/python3.15
-          "$PYTHON" -m ensurepip --upgrade --default-pip
-          "$PYTHON" -m pip --version
           "$PYTHON" -m venv "$RUNNER_TEMP/python-tools"
+          "$RUNNER_TEMP/python-tools/bin/python" -m pip --version
           "$RUNNER_TEMP/python-tools/bin/python" -m pip install --upgrade pip pipx meson
           echo "$RUNNER_TEMP/python-tools/bin" >> "$GITHUB_PATH"
 
