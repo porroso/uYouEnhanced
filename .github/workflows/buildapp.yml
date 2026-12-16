@@ -160,6 +160,9 @@ jobs:
 
       - name: Install cyan and tbd
         run: |
+          export PIPX_HOME="$RUNNER_TEMP/pipx"
+          export PIPX_BIN_DIR="$PIPX_HOME/bin"
+          echo "$PIPX_BIN_DIR" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/python-tools/bin/python" -m pipx install --python /usr/local/opt/python@3.15/bin/python3.15 https://github.com/asdfzxcvbn/pyzule-rw/archive/main.zip
           wget --quiet "https://github.com/inoahdev/tbd/releases/download/2.2/tbd-mac" -O /usr/local/bin/tbd
           chmod +x /usr/local/bin/tbd
